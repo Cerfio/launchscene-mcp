@@ -1,12 +1,12 @@
 # Launchscene MCP server and agent skills
 
-[Launchscene](https://launchscene.app) is a library of real tech launch videos, broken down scene by scene: the role of each scene in the story, its motion techniques, on-screen text, camera moves, sound and timing. This repository is the public home of the hosted Launchscene MCP server: documentation, the registry `server.json` and the agent skills. The server code is not here; the server runs at:
+[Launchscene](https://launchscene.app) is a library of 9,300+ real tech launch films from 3,500+ brands, broken down into 280,000+ scenes: the role of each scene in the story, its motion techniques, on-screen text, camera moves, sound and timing. This repository is the public home of the hosted Launchscene MCP server: documentation, the registry `server.json` and the agent skills. The server code is not here; the server runs at:
 
 ```
 https://launchscene.app/api/mcp
 ```
 
-Streamable HTTP, OAuth 2.0 with dynamic client registration and PKCE. You sign in with your Launchscene account the first time your client connects. The MCP is free with any account during the beta.
+Streamable HTTP, OAuth 2.0 with dynamic client registration and PKCE. You sign in with your Launchscene account the first time your client connects. The server offers 48 tools, and the MCP is free with any account during the beta.
 
 Your agent searches launch scenes, reads their measured timing, text, camera and sound, then builds something that belongs to your product. Every value says how it was measured and what is unknown. Source videos, music, fonts and brand assets are never distributed.
 
@@ -17,7 +17,13 @@ Your agent searches launch scenes, reads their measured timing, text, camera and
 **Claude Code**
 
 ```sh
-claude mcp add --transport http launchscene https://launchscene.app/api/mcp
+claude mcp add --transport http --scope user launchscene https://launchscene.app/api/mcp
+```
+
+**Codex**
+
+```sh
+codex mcp add launchscene --url https://launchscene.app/api/mcp
 ```
 
 **Cursor** (`~/.cursor/mcp.json`) **and other clients**
@@ -40,9 +46,17 @@ claude mcp add --transport http launchscene https://launchscene.app/api/mcp
 }
 ```
 
-**ChatGPT**: Plugins, Add, Add custom MCP server, paste the URL above with OAuth.
+**ChatGPT**: Launchscene is an official app in ChatGPT's plugin directory. Install it from https://chatgpt.com/plugins/launchscene (or search "Launchscene" in the directory), sign in when asked, then mention @Launchscene in a chat.
 
-One-click install buttons and the full guide: https://launchscene.app/mcp
+One-click install buttons, Gemini and the full guide: https://launchscene.app/mcp
+
+**Any other agent**, in one line:
+
+```
+Read https://launchscene.app/llms.txt, then connect the Launchscene MCP server at https://launchscene.app/api/mcp (streamable HTTP, OAuth sign-in) and use it to find launch film references.
+```
+
+Agents that discover servers on their own find it at `https://launchscene.app/.well-known/ai-catalog.json`, which points to the server card.
 
 ## Start with three tools
 
@@ -54,13 +68,13 @@ One-click install buttons and the full guide: https://launchscene.app/mcp
 
 The other tools go deeper:
 
-- **Inspect**: `get_scene`, `get_scenes`, `get_video`, `get_video_structure`, `get_frames`
+- **Inspect**: `get_scene`, `get_scenes`, `get_video`, `get_video_structure`, `get_frames`, `find_similar_soundtrack`
 - **Measure**: `get_text_track`, `get_camera_track`, `get_transcript`, `get_audio_map`
 - **Explore the corpus**: `find_similar`, `corpus_stats`, `typical_structure`, `compare_groups`, `transitions_after`, `pattern_search`, `trends`, `search_by_moment`, `list_formulas`, `get_formula`
 - **Work in a brand's style**: `list_brands`, `get_brand`, `get_brand_kit` (a brand's house style as rules measured on its own launches: palette, type, format, techniques, transitions, opening, call to action, voice, pacing, each with examples)
 - **Plan your own film**: `plan_from_references` (your brief plus references becomes a beat sheet and shot list), `storyboard`, `plan_structure`, `adapt_scene`, `beat_grid`, `generation_prompts`, `music_brief`
 - **Build and check it**: `export_recipe` (Remotion or HyperFrames starter code), `critique_plan`, `compare_to_reference`, `readability_check`
-- **Keep**, with a linked account: `save_to_board`, `list_boards`, `get_history`, `suggest_correction`
+- **Keep**, with a linked account: `save_to_board`, `list_boards`, `get_history`, `suggest_correction`, and your rendered films with their brief: `save_render`, `list_renders`
 
 Optional tools appear only when their service is configured. Use `tools/list` to see what your credentials can call.
 
@@ -84,6 +98,10 @@ Optional tools appear only when their service is configured. Use `tools/list` to
 
 Copy a skill folder into your agent's skills directory (for example `~/.claude/skills/` or `.cursor/skills/`).
 
+## Without MCP
+
+Every film page has a plain Markdown version: add `.md` to its address (for example `https://launchscene.app/v/stripe-tax.md`), or request the page with `Accept: text/markdown`. [llms.txt](https://launchscene.app/llms.txt) lists the library's pages and key figures, and [llms-full.txt](https://launchscene.app/llms-full.txt) gives the details.
+
 ## What the measurements are, and are not
 
 - A text box is the position of the text at one recorded OCR frame, not its whole trajectory.
@@ -95,6 +113,9 @@ Copy a skill folder into your agent's skills directory (for example `~/.claude/s
 
 - Library: https://launchscene.app
 - MCP guide: https://launchscene.app/mcp
+- ChatGPT app: https://chatgpt.com/plugins/launchscene
+- Skills: https://launchscene.app/skills
+- For agents: https://launchscene.app/llms.txt
 - Benchmarks: https://launchscene.app/benchmarks
 - Browse by topic: [YC launch videos](https://launchscene.app/yc-launch-videos), [SaaS launch video examples](https://launchscene.app/saas-launch-video-examples), [startup launch videos](https://launchscene.app/startup-launch-video-examples), [motion design launch videos](https://launchscene.app/motion-design-launch-video-examples), [product demo videos](https://launchscene.app/product-demo-video-examples), [best launch videos of 2026](https://launchscene.app/best-product-launch-videos-2026)
 - Official MCP Registry: `app.launchscene/launchscene`
