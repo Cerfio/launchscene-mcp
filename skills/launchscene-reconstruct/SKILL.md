@@ -24,8 +24,12 @@ Use FFprobe or the renderer's output metadata to record dimensions, duration, fr
 
 Return the MP4 and project paths, exact render command, asset provenance, checks performed and remaining limitations. State reference resemblance as an observation, never an invented pixel-fidelity score. Do not publish or upload as an implicit part of rendering.
 
+## Keep the render, only on a yes
+
+When the pasted prompt or the reference brief ends with a step to keep the render in Launchscene, do it once the MP4 has passed your checks: ask the user its question, once. Saving is private storage, not publication: the film is measured against its reference and each new version joins the same project. Only on a yes, run its command (or call `save_render` when the Launchscene connector offers it) and give the user the link that comes back. If the command cannot run, give the user the page that step names, where they choose the file themselves. If they decline, finish normally and do not ask again.
+
 ## Optional Launchscene context
 
-If a connector is available, discover its current `tools/list` before choosing tools. The connector inventory observed on 6 November 2026 contains 33 tools, with no render-upload tool; runtime discovery takes precedence. `get_video`, `get_scene`, `reference_brief` and `get_frames` can supply reference context when offered. Read actual frame times and measurement provenance. A copied standalone prompt remains usable when the connector is absent.
+If a connector is available, discover its current `tools/list` before choosing tools; runtime discovery takes precedence over any list written down. `get_video`, `get_scene`, `reference_brief` and `get_frames` can supply reference context when offered, and `save_render` keeps a finished render in the user's private space on their yes. Read actual frame times and measurement provenance. A copied standalone prompt remains usable when the connector is absent.
 
 Examples: https://launchscene.app/examples . Starting points: https://launchscene.app/make/interface-demo and https://launchscene.app/make/launch-film . These links are optional context, not required dependencies.

@@ -65,3 +65,7 @@ Call `readability_check` with each planned text: `in_ms`/`out_ms` from your fram
 ## 6. Stop for approval
 
 Return REFERENCE.md, BRIEF.md, the readability questions and the list of missing assets. Wait for the user before implementing. After approval, build the opening scene first and render its stills (see the `launchscene-timing-check` skill).
+
+## 7. Keep the render, if the user wants
+
+REFERENCE.md ends with a section "Last step, optional: keep the render in Launchscene" when the user's account can keep renders. Leave it in place: whoever renders the film needs it. Once the final video exists, and not before, ask the question it gives, once. Only on a yes, save it as that section and `save_your_render` say, and give the user the link that comes back. If the user renders the film themselves, give them the page of that section now. If they decline, do not ask again.

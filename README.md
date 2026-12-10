@@ -1,6 +1,6 @@
 # Launchscene MCP server and agent skills
 
-[Launchscene](https://launchscene.app) is a library of 9,300+ real tech launch films from 3,500+ brands, broken down into 280,000+ scenes: the role of each scene in the story, its motion techniques, on-screen text, camera moves, sound and timing. This repository is the public home of the hosted Launchscene MCP server: documentation, the registry `server.json` and the agent skills. The server code is not here; the server runs at:
+[Launchscene](https://launchscene.app) is a library of 10,000+ real tech launch films from 4,000+ brands, broken down into 300,000+ scenes: the role of each scene in the story, its motion techniques, on-screen text, camera moves, sound and timing. This repository is the public home of the hosted Launchscene MCP server: documentation, the registry `server.json` and the agent skills. The server code is not here; the server runs at:
 
 ```
 https://launchscene.app/api/mcp
@@ -96,7 +96,13 @@ Optional tools appear only when their service is configured. Use `tools/list` to
 | [`launchscene-reconstruct`](skills/launchscene-reconstruct/SKILL.md) | Build an editable scene or launch-film MP4 from a reference brief, with your own words, identity and media. |
 | [`launchscene-check-render`](skills/launchscene-check-render/SKILL.md) | Inspect a rendered video against its brief and report measured properties, visible defects and what was not verified. |
 
-Copy a skill folder into your agent's skills directory (for example `~/.claude/skills/` or `.cursor/skills/`).
+Install them with one command, from your project (Node.js 22.20 or later):
+
+```bash
+npx skills add Cerfio/launchscene-mcp
+```
+
+It finds Claude Code, Codex, Cursor and the other agents on your machine and lets you pick the skills. Add `--skill launchscene-reconstruct` to install a single skill, or `-g` to make the skills available in all your projects. You can also copy a skill folder into your agent's skills directory (for example `~/.claude/skills/`).
 
 ## Without MCP
 

@@ -39,4 +39,8 @@ This repository includes runnable starters in `kits/remotion` and `kits/hyperfra
 
 Two focused skills sit beside this one: `launchscene-reference` turns one chosen reference into a frame-numbered REFERENCE.md and BRIEF.md through `reference_brief`, and `launchscene-timing-check` checks a composition's text against the corpus with `readability_check` before rendering.
 
-Account writes, boards, correction suggestions and render uploads are separate capabilities. Use them only within the user's requested scope. If a tool is unavailable, report the missing capability; do not claim its work happened.
+## Keep the render
+
+Once the user's video file exists, and never before, offer once to keep it in their private Launchscene space, in a question they can answer with yes: it gets measured against its reference (length, format, on-screen text, sound) and every new version is kept with it on one page; it is never published and only the user and the Launchscene team can see it. Build results carry `save_your_render`: the question to ask, the Launchscene save tool you are offered with its arguments, and a page where the user drops the file themselves; for agents that can run commands, also a ready command for a session without the Launchscene tools. Only on a yes, follow it and give the user the link that comes back; each later version of the same film goes to the same project. If the user renders the film somewhere else, give them that page when the plan is ready. If they decline, do not ask again, and never send a file they did not approve.
+
+Account writes, boards and correction suggestions are separate capabilities: use them only within the user's requested scope. If a tool is unavailable, report the missing capability; do not claim its work happened.

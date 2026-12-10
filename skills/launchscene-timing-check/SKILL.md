@@ -1,6 +1,6 @@
 ---
 name: launchscene-timing-check
-description: Check the on-screen text of a Remotion or HyperFrames launch video against Launchscene's measured corpus before rendering: display time, reading speed, size, margins and contrast, then render stills at the frames that matter. Use when the user asks whether text is readable, whether a hold is long enough, to review a launch video's timing, or before a full render. Requires the Launchscene MCP server.
+description: "Check the on-screen text of a Remotion or HyperFrames launch video against Launchscene's measured corpus before rendering: display time, reading speed, size, margins and contrast, then render stills at the frames that matter. Use when the user asks whether text is readable, whether a hold is long enough, to review a launch video's timing, or before a full render. Requires the Launchscene MCP server."
 ---
 
 # Launchscene timing check
